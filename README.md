@@ -17,7 +17,7 @@ Review any requested dependency grants, then run `blood pkg lock` and commit `pa
 From this checkout:
 
 ```sh
-blood pkg fetch --frozen
+blood pkg fetch
 blood check --frozen
 blood test --frozen
 ```
