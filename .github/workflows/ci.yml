@@ -1,5 +1,11 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -11,6 +17,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: anomalyco/blood/.github/actions/setup-blood@c3b7430d145ebedb7248e0b92a86780d14c8c211 # v0.0.28
+      - uses: anomalyco/blood/.github/actions/install-clang-23@c3b7430d145ebedb7248e0b92a86780d14c8c211 # v0.0.28
+      - run: echo "BLOOD_CC=$(command -v clang-23)" >> "$GITHUB_ENV"
       - run: blood pkg fetch && git diff --exit-code -- package.lock
       - run: blood check --frozen
+      - run: blood lint --frozen
       - run: blood test --frozen
